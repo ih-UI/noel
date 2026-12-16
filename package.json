@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "fflate": "0.8.2"
+  },
+  "name": "rose-noel",
+  "version": "9.0.0",
+  "private": true,
+  "scripts": {
+    "owner": "node dev.mjs --owner",
+    "start": "node dev.mjs",
+    "build": "node build.cjs",
+    "test:browser": "node test.cjs --live"
+  }
+}
