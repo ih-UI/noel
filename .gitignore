@@ -4,3 +4,7 @@ local-site/
 public/
 .env*
 owner.json
+mobile.key
+mobile.svg
+mobile.txt
+digests.txt

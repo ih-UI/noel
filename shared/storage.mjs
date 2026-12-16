@@ -2,7 +2,7 @@
 const limit=3*1024*1024;
 export function handler(db,origin,creatorDigest){
  return async function receive(req){
-  const headers={'Cache-Control':'no-store','Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET,POST,DELETE,OPTIONS','Access-Control-Allow-Headers':'content-type,x-delete','Access-Control-Max-Age':'300','X-Content-Type-Options':'nosniff'};
+  const headers={'Cache-Control':'no-store','Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET,POST,DELETE,OPTIONS','Access-Control-Allow-Headers':'content-type,x-delete,x-noel-owner','Access-Control-Max-Age':'300','X-Content-Type-Options':'nosniff'};
   const reply=(code,body=null,type='text/plain')=>new Response(body,{status:code,headers:{...headers,'Content-Type':type}});
   const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
   const digest=async s=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
@@ -11,7 +11,7 @@ export function handler(db,origin,creatorDigest){
   if(req.method==='OPTIONS')return reply(204);
   try{
    if(req.method==='POST'){
-    if(!creatorDigest || await digest(req.headers.get('x-noel-owner')||'')!==creatorDigest)return reply(403);
+    if(!creatorDigest || !creatorDigest.split(',').includes(await digest(req.headers.get('x-noel-owner')||'')))return reply(403);
     if(req.headers.get('content-type')!=='application/octet-stream')return reply(415);
     const del=req.headers.get('x-delete')||'';
     if(!/^[a-f0-9]{64}$/.test(del))return reply(400);

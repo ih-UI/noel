@@ -15,3 +15,11 @@
 5. 运行 npm run owner 或在 Windows 双击 owner.cmd。仅在本机打开制作端，生成的链接发给收礼人。退出时关闭终端。撤回凭据保存在制作浏览器中，请保留其站点数据。
 
 浏览器测试需另外安装 Playwright 和 Edge。启动本机示例后运行 npm run test:browser。测试远程阅读端时设置 NOEL_SITE 为网站目录，NOEL_MAKER 为本机服务根地址。
+
+## 手机制作室
+
+配置好仓库外的 owner.json，先按上文构建收礼页，再运行 npm run mobile。脚本会在 viewer 生成加密的 studio.html。在 owner.json 同目录下生成私人入口 mobile.txt 和二维码 mobile.svg。请妥善保管，拿到其中任意一个的人就能制作并上传礼物。
+
+把 digests.txt 中的两项摘要连同中间的英文逗号一起填入 __OWNER_DIGEST__，重新部署函数，再发布 viewer。不要上传配置目录。需要更换手机入口时，在本机另存旧 mobile.key 并移出配置目录，重新运行手机构建、更新函数摘要并重新发布。旧入口可能保存在浏览器缓存中，移除旧摘要后将无法用旧手机凭据上传。
+
+使用制作页生成的礼物链接分享。请勿转发制作页地址。撤回操作需使用原制作浏览器。
